@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>GANDIV · SANJAYA · CIH 4.0</title>
+<style>
+:root{--navy:#16236b;--navy2:#0d1550;--blue:#1f4fd1;--saf:#f07a1e;--saf2:#c9540a;--grn:#17914a;--grn2:#0e6a34;--mus:#e8a72a;--vio:#6a43d6;--ink:#141a33;--mute:#5b6280;
+--sky:#e6f4fb;--lav:#efeafd;--but:#fff5d9;--mint:#e5f6ea;--peach:#fdeadd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Inter,sans-serif;color:var(--ink)}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:url(bg.png) 0 0/1920px 1080px;page-break-after:always}
+.slide.t{background-image:url(bg_title.png)}
+.foot{position:absolute;left:58px;top:1012px;font:500 17px Inter;color:#111}
+.pg{position:absolute;right:56px;top:1012px;font:700 16px Poppins;color:var(--mute)}
+/* 3D title pill */
+.ttl{position:absolute;left:50%;top:34px;transform:translateX(-50%);padding:14px 60px 16px;border-radius:999px;font:800 50px/1.1 Poppins;color:#fff;white-space:nowrap;letter-spacing:.3px;
+ background:linear-gradient(180deg,#ffa24a 0%,#f07a1e 55%,#e0620f 100%);
+ box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.08),0 9px 0 #a8460a,0 22px 34px rgba(168,70,10,.38);text-shadow:0 3px 0 rgba(120,40,0,.35)}
+.sub{position:absolute;left:0;right:0;top:142px;text-align:center;font:600 22px Inter;color:var(--navy)}
+.sub b{color:var(--saf)}
+/* cards */
+.card{position:absolute;background:#fff;border-radius:24px;border:1px solid #e4e8f3;
+ box-shadow:0 1px 0 #fff inset,0 10px 0 -2px var(--edge,#dfe4f1),0 18px 30px rgba(22,35,107,.14),0 40px 70px rgba(22,35,107,.10)}
+.dark{position:absolute;border-radius:26px;color:#fff;background:radial-gradient(120% 90% at 15% 0%,#3a4fc4 0%,#1b2a85 38%,#0c1449 100%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 10px 0 #070c33,0 24px 44px rgba(10,16,70,.45)}
+.dark::after{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%);pointer-events:none}
+.h{font:800 26px/1.15 Poppins;color:var(--navy)}
+.lab{font:700 15px Poppins;letter-spacing:.8px;text-transform:uppercase}
+p,li{font:500 19px/1.4 Inter}
+.m{color:var(--mute)}
+/* icon tile */
+.ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;flex:none;
+ background:linear-gradient(145deg,var(--a),var(--b));box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 6px 0 var(--c),0 12px 18px rgba(0,0,0,.18)}
+.ic svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:48px;height:48px;border-radius:14px}.ic.sm svg{width:26px;height:26px}
+.o{--a:#ffae5c;--b:#ec6a12;--c:#a8460a}.g{--a:#3fcf7b;--b:#128a43;--c:#0b5a2b}.n{--a:#4d6bff;--b:#1f2f99;--c:#0f1a5c}.v{--a:#a07cff;--b:#5a33c9;--c:#3a1f8a}.y{--a:#ffd36a;--b:#e3a21b;--c:#9b6a06}.c{--a:#5fd8ec;--b:#1592b0;--c:#0a5f74}.r{--a:#ff7a7a;--b:#d63c3c;--c:#8f1f1f}
+/* extruded big text */
+.x3{font:800 74px/1 Poppins}
+.x3.o{color:var(--saf);text-shadow:1px 1px 0 #d8650f,2px 2px 0 #c9590a,3px 3px 0 #b84f08,4px 4px 0 #a84607,5px 5px 0 #973e06,8px 12px 16px rgba(0,0,0,.25)}
+.x3.n{color:#2238b8;text-shadow:1px 1px 0 #1d2f9c,2px 2px 0 #1a2a8c,3px 3px 0 #16247c,4px 4px 0 #121e6b,5px 5px 0 #0e185b,8px 12px 16px rgba(0,0,0,.25)}
+.x3.g{color:#1aa356;text-shadow:1px 1px 0 #168d4a,2px 2px 0 #137c41,3px 3px 0 #106c38,4px 4px 0 #0d5c2f,5px 5px 0 #0a4d27,8px 12px 16px rgba(0,0,0,.25)}
+.chip{display:inline-block;padding:7px 16px;border-radius:999px;font:700 15px Poppins;color:#fff;background:linear-gradient(180deg,var(--a),var(--b));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 var(--c),0 8px 12px rgba(0,0,0,.15)}
+.key{display:flex;flex-direction:column;justify-content:center;border-radius:18px;padding:14px 16px;background:linear-gradient(180deg,#fff,var(--f));border:1px solid rgba(0,0,0,.05);
+ box-shadow:inset 0 2px 0 #fff,0 8px 0 var(--e),0 16px 22px rgba(22,35,107,.16)}
+.qrf{border-radius:18px;border:3px dashed #9aa6cc;background:repeating-linear-gradient(45deg,#f6f8ff 0 12px,#eef1fb 12px 24px);display:grid;place-items:center;color:#8f99bd;font:800 30px Poppins;text-align:center}
+.qrf small{display:block;font:600 14px Inter;color:#7f89ad}
+.row{display:flex;gap:16px;align-items:center}
+@media print{body{background:none}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.8.2 4.6 1.9 5.3 4.8"/></symbol>
+<symbol id="rupee" viewBox="0 0 24 24"><path d="M7 4h10M7 8.5h10M7 4c4.5 0 6.5 1.5 6.5 4.5S11.5 13 7 13l8 7"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+<symbol id="factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3z"/><path d="M7 17h2M12 17h2M17 17h2"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h3l2-6 4 13 3-9 2 4h6"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.2-6.5 8-6.5s7 2.1 8 6.5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></symbol>
+<symbol id="rocket" viewBox="0 0 24 24"><path d="M14 4c3-1.5 6-1 6-1s.5 3-1 6l-6 6-5-5 6-6z"/><path d="M9 10 5 10 3 13l5 1M14 15v4l-3 2-1-5"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 0 0 5.8 5.8L13 19.6a2.3 2.3 0 0 1-3.2-3.2l7.3-7.3"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></symbol>
+<symbol id="building" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="18"/><path d="M15 9h5v12h-5M7 7h2M11 7h1M7 11h2M11 11h1M7 15h2M11 15h1"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+</defs></svg>
+
+<!-- ============ 1 TITLE ============ -->
+<section class="slide t" id="s1">
+ <div style="position:absolute;left:70px;top:190px;width:600px">
+  <div class="lab" style="color:var(--mute)">Project Title</div>
+  <div class="x3 n" style="font-size:104px;margin:6px 0 10px">SANJAYA</div>
+  <p style="font-size:22px;color:var(--ink);font-weight:500">Divya-drishti for India's grid: <b>edge-AI</b> that watches the network <b>and</b> the physics of power &amp; water plants.</p>
+  <div style="height:3px;background:linear-gradient(90deg,var(--saf) 0 33%,#cfd5e6 33% 66%,var(--grn) 66%);border-radius:3px;margin:26px 0 22px;width:520px"></div>
+  <div class="lab" style="color:var(--mute)">Team Name</div>
+  <div class="row" style="margin:6px 0 20px"><div class="x3 o" style="font-size:64px">GANDIV</div><div class="m" style="font:500 16px Inter;max-width:170px;line-height:1.3">Arjuna's bow.<br>One aim, zero misses.</div></div>
+  <div class="lab" style="color:var(--mute);margin-bottom:10px">Team Members</div>
+  <div id="mem" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;width:560px"></div>
+  <div class="lab" style="color:var(--mute);margin:24px 0 10px">Domain</div>
+  <span class="chip g" style="font-size:22px;padding:10px 24px">AI &amp; Cognitive Systems</span>
+ </div>
+ <div class="foot">Central India Hackathon 4.0 • DeepTech</div>
+</section>
+
+<!-- ============ 2 PROBLEM ============ -->
+<section class="slide" id="s2">
+ <div class="ttl">Problem Statement</div>
+ <div class="sub">Attacks on India's power &amp; water <b>control systems</b> go unseen until the lights go out</div>
+ <div id="stats"></div>
+ <!-- real-world problem -->
+ <div class="card" style="left:58px;top:470px;width:440px;height:510px;--edge:#f5c9a6">
+  <div style="padding:26px 28px">
+   <div class="row"><div class="ic sm o"><svg><use href="#alert"/></svg></div><div class="h" style="font-size:23px">The real-world problem</div></div>
+   <p style="margin:16px 0 14px;font-size:18px">Plant controllers (PLCs) speak <b>Modbus</b>, which has no login. Any device on the network can send <b>"pump ON"</b> or fake a sensor reading.</p>
+   <div style="display:flex;gap:12px">
+    <div class="key" style="--f:#e9f8ee;--e:#9fd9b4;flex:1;padding:12px"><div class="lab" style="color:var(--grn2);font-size:12px">Operator screen</div><div style="font:800 34px Poppins;color:var(--grn)">55%</div><div style="font:600 14px Inter;color:var(--grn2)">tank level · normal ✓</div></div>
+    <div class="key" style="--f:#ffecec;--e:#f2a7a7;flex:1;padding:12px"><div class="lab" style="color:#9b2222;font-size:12px">Real tank</div><div style="font:800 34px Poppins;color:#d63c3c">98%</div><div style="font:600 14px Inter;color:#9b2222">overflowing ✗</div></div>
+   </div>
+   <p class="m" style="font-size:16px;margin-top:14px">Spoofed readings hide the attack from the very person who could stop it.</p>
+  </div>
+ </div>
+ <!-- who -->
+ <div class="card" style="left:526px;top:470px;width:440px;height:510px;--edge:#b9c6f2">
+  <div style="padding:26px 28px">
+   <div class="row"><div class="ic sm n"><svg><use href="#users"/></svg></div><div class="h" style="font-size:23px">Whom does it affect?</div></div>
+   <div id="who" style="margin-top:18px;display:grid;gap:16px"></div>
+  </div>
+ </div>
+ <!-- why deeptech -->
+ <div class="dark" style="left:994px;top:470px;width:420px;height:510px">
+  <div style="padding:26px 28px;position:relative;z-index:1">
+   <div class="row"><div class="ic sm y"><svg><use href="#cpu"/></svg></div><div class="h" style="font-size:23px;color:#fff">Why it is DeepTech</div></div>
+   <div id="why" style="margin-top:18px;display:grid;gap:15px"></div>
+  </div>
+ </div>
+ <!-- gaps -->
+ <div class="card" style="left:1442px;top:470px;width:420px;height:510px;--edge:#f5c9a6">
+  <div style="padding:26px 28px">
+   <div class="row"><div class="ic sm r"><svg><use href="#shield"/></svg></div><div class="h" style="font-size:23px">Current challenges &amp; gaps</div></div>
+   <div style="margin:16px 0 8px"><span class="chip g" style="font-size:13px">ALREADY COVERED</span></div>
+   <div id="cov" style="display:grid;gap:6px"></div>
+   <div style="margin:16px 0 8px"><span class="chip o" style="font-size:13px">STILL EXPOSED · THE GAP</span></div>
+   <div id="exp" style="display:grid;gap:6px"></div>
+  </div>
+ </div>
+ <div style="position:absolute;right:58px;top:988px;font:500 12px Inter;color:var(--mute)">Sources: PIB / CERT-In, Ministry of Power, CEA 2026 regulations, Capterra</div>
+ <div class="foot">Central India Hackathon 4.0 • DeepTech</div><div class="pg">02</div>
+</section>
+
+<!-- ============ 3 SOLUTION ============ -->
+<section class="slide" id="s3">
+ <div class="ttl">Proposed Solution</div>
+ <div class="sub"><b>SANJAYA</b> · a passive, on-site watchman that checks the <b>network</b> and the <b>physics</b> together, and never touches the plant</div>
+ <div id="flow" style="position:absolute;left:58px;top:200px;width:1804px;height:150px"></div>
+ <!-- how it solves -->
+ <div class="dark" style="left:58px;top:390px;width:700px;height:470px">
+  <div style="padding:28px 32px;position:relative;z-index:1">
+   <div class="lab" style="color:#ffd27a">How it solves the problem</div>
+   <div class="h" style="color:#fff;font-size:30px;margin:6px 0 18px">Two AI brains, one verdict</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px">
+     <div class="row" style="gap:12px"><div class="ic sm c"><svg><use href="#eye"/></svg></div><div style="font:800 20px Poppins">NETRA</div></div>
+     <p style="font-size:16px;margin-top:10px;color:#dfe4ff">Network brain. Isolation Forest + autoencoder flag unusual traffic and unknown senders.</p></div>
+    <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px">
+     <div class="row" style="gap:12px"><div class="ic sm g"><svg><use href="#wave"/></svg></div><div style="font:800 20px Poppins">PRANA</div></div>
+     <p style="font-size:16px;margin-top:10px;color:#dfe4ff">Physics brain. An LSTM predicts the next sensor value; a big gap means the process is lying.</p></div>
+   </div>
+   <div style="display:flex;align-items:center;gap:22px;margin-top:20px">
+    <svg viewBox="0 0 220 130" width="230" height="136"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#2fd07a"/><stop offset=".55" stop-color="#ffc94a"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient></defs>
+     <path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="22" transform="translate(3,6)"/>
+     <path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="url(#gg)" stroke-width="22" stroke-linecap="round"/>
+     <line x1="110" y1="115" x2="172" y2="52" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="115" r="11" fill="#fff"/>
+     <text x="110" y="100" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="800" font-size="26">87</text></svg>
+    <div><div style="font:800 22px Poppins">DHARMA fusion score</div><p style="font-size:16px;color:#dfe4ff;margin-top:4px">Packets can be faked to look normal. Water cannot flow uphill, so the score still rises.</p><p style="font-size:13px;color:#aab4e8;margin-top:4px">Needle value is illustrative.</p></div>
+   </div>
+  </div>
+ </div>
+ <!-- value prop -->
+ <div class="card" style="left:790px;top:390px;width:520px;height:470px;--edge:#a9dcbc">
+  <div style="padding:28px 30px">
+   <div class="lab" style="color:var(--grn)">Value proposition</div>
+   <div class="h" style="font-size:30px;margin:6px 0 20px">Built for Indian plants</div>
+   <div id="val" style="display:grid;gap:22px"></div>
+  </div>
+ </div>
+ <!-- innovative -->
+ <div class="card" style="left:1342px;top:390px;width:520px;height:470px;--edge:#f5c9a6">
+  <div style="padding:28px 30px">
+   <div class="lab" style="color:var(--saf)">Why it is innovative</div>
+   <div class="h" style="font-size:30px;margin:6px 0 20px">What nobody else combines</div>
+   <div id="inn" style="display:grid;gap:22px"></div>
+  </div>
+ </div>
+ <div class="dark" style="left:58px;top:892px;width:1804px;height:88px;border-radius:999px"><div style="position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;gap:26px;font:800 25px Poppins">Rules + AI detect <span style="color:#ffd27a">➜</span> DHARMA scores <span style="color:#ffd27a">➜</span> VANI explains <span style="color:#ffd27a">➜</span> <span style="color:#ffd27a">the operator decides</span></div></div>
+ <div class="foot">Central India Hackathon 4.0 • DeepTech</div><div class="pg">03</div>
+</section>
+
+<!-- ============ 4 IMPLEMENTATION ============ -->
+<section class="slide" id="s4">
+ <div class="ttl">Implementation Overview</div>
+ <div class="sub">Components &amp; architecture · tech stack · <b>scan for the full system design</b></div>
+ <div class="card" style="left:58px;top:200px;width:820px;height:780px;--edge:#c9d2ef">
+  <div class="lab" style="position:absolute;left:30px;top:24px;color:var(--navy)">Components &amp; architecture · data flows top → bottom</div>
+  <div id="iso" style="position:absolute;left:0;top:60px;width:820px;height:700px"></div>
+ </div>
+ <div class="card" style="left:906px;top:200px;width:560px;height:780px;--edge:#c9d2ef">
+  <div style="padding:24px 28px">
+   <div class="lab" style="color:var(--navy);margin-bottom:14px">Tech stack</div>
+   <div id="stack" style="display:grid;gap:16px"></div>
+   <div class="lab" style="color:var(--saf);margin:22px 0 12px">Build risk → our fix</div>
+   <div id="risk" style="display:grid;gap:10px"></div>
+  </div>
+ </div>
+ <div class="dark" style="left:1494px;top:200px;width:368px;height:780px">
+  <div style="position:relative;z-index:1;padding:24px 26px;text-align:center">
+   <div class="lab" style="color:#ffd27a">System design (Eraser)</div>
+   <div class="qrf" style="width:230px;height:230px;margin:16px auto 10px;background:#fff">QR<small>paste Eraser QR</small></div>
+   <div style="height:54px"></div>
+   <div style="height:2px;background:rgba(255,255,255,.18);margin:18px 0"></div>
+   <div class="lab" style="color:#ffd27a">Live architecture</div>
+   <div style="width:230px;height:230px;margin:16px auto 12px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 8px 0 #070c33,0 18px 30px rgba(0,0,0,.35)"><img src="qr_live.png" style="width:100%;height:100%;image-rendering:pixelated"></div>
+   <p style="font-size:15px;color:#dfe4ff">Play the attack step by step</p>
+   <p style="font:700 14px Inter;color:#ffd27a;">github.io/SANJAYA</p>
+  </div>
+ </div>
+ <div class="foot">Central India Hackathon 4.0 • DeepTech</div><div class="pg">04</div>
+</section>
+
+<!-- ============ 5 IMPACT ============ -->
+<section class="slide" id="s5">
+ <div class="ttl">Impact &amp; Feasibility</div>
+ <div class="sub">Social <b>+</b> technical <b>+</b> economic relevance, SDG fit, and why we can build it</div>
+ <div id="imp"></div>
+ <div class="dark" style="left:1430px;top:200px;width:432px;height:420px">
+  <div style="position:relative;z-index:1;padding:24px 26px">
+   <div class="lab" style="color:#ffd27a">Supports the UN SDGs</div>
+   <div id="sdg" style="display:grid;gap:14px;margin-top:16px"></div>
+  </div>
+ </div>
+ <div class="card" style="left:58px;top:660px;width:1340px;height:320px;--edge:#c9d2ef">
+  <div class="lab" style="position:absolute;left:30px;top:22px;color:var(--navy)">Feasibility · cost, scalability, innovation</div>
+  <div id="fea" style="position:absolute;left:30px;right:30px;top:62px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px"></div>
+ </div>
+ <div class="card" style="left:1430px;top:660px;width:432px;height:320px;--edge:#f5c9a6">
+  <div style="padding:22px 26px">
+   <div class="lab" style="color:var(--saf);margin-bottom:12px">How we prove it</div>
+   <div id="prove" style="display:grid;gap:9px"></div>
+   <p style="font:700 15px Inter;color:var(--grn);margin-top:12px">Only measured numbers go on stage.</p>
+  </div>
+ </div>
+ <div class="foot">Central India Hackathon 4.0 • DeepTech</div><div class="pg">05</div>
+</section>
+
+<!-- ============ 6 REVENUE ============ -->
+<section class="slide" id="s6">
+ <div class="ttl">Revenue Model &amp; Future Scope</div>
+ <div class="sub">How SANJAYA earns, what improves next, and the <b>24-month roadmap</b></div>
+ <div id="rev"></div>
+ <div class="dark" style="left:1300px;top:200px;width:562px;height:420px">
+  <div style="position:relative;z-index:1;padding:26px 30px">
+   <div class="lab" style="color:#ffd27a">Unit math · illustrative assumptions</div>
+   <div style="font:800 58px/1.05 Poppins;margin:16px 0 4px;text-shadow:0 5px 0 rgba(0,0,0,.35)">60 × ₹4 L</div>
+   <div style="font:700 26px Poppins;color:#ffd27a">≈ ₹2.4 Cr a year by year 3</div>
+   <p style="font-size:17px;color:#dfe4ff;margin-top:16px">60 sites on subscription; still a small fraction of what one imported OT suite costs.</p>
+   <div class="lab" style="color:#ffd27a;margin-top:20px;font-size:13px">Funding path</div>
+   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px" id="fund"></div>
+  </div>
+ </div>
+ <div class="card" style="left:58px;top:660px;width:1804px;height:320px;--edge:#c9d2ef">
+  <div class="lab" style="position:absolute;left:30px;top:22px;color:var(--navy)">Future improvements &amp; roadmap</div>
+  <div style="position:absolute;left:70px;right:70px;top:118px;height:16px;border-radius:9px;background:linear-gradient(90deg,#1f2f99,#17914a,#f07a1e,#6a43d6);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 6px 0 #c5cce3,0 10px 16px rgba(0,0,0,.12)"></div>
+  <div id="road" style="position:absolute;left:30px;right:30px;top:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px"></div>
+ </div>
+ <div class="foot">Central India Hackathon 4.0 • DeepTech</div><div class="pg">06</div>
+</section>
+
+<!-- ============ 7 CONCLUSION ============ -->
+<section class="slide" id="s7">
+ <div class="ttl">Conclusion</div>
+ <div class="dark" style="left:58px;top:170px;width:1804px;height:150px">
+  <div style="position:relative;z-index:1;display:flex;align-items:center;gap:26px;height:100%;padding:0 40px">
+   <div class="ic y" style="width:84px;height:84px"><svg style="width:46px;height:46px"><use href="#eye"/></svg></div>
+   <p style="font-size:25px;line-height:1.4;color:#eef1ff">Like Sanjaya let a blind king see all of Kurukshetra, <b style="color:#ffd27a">SANJAYA</b> lets an operator see the attack that the screen is hiding, explains it in their language, and drafts the report. <b style="color:#ffd27a">The human still decides.</b></p>
+  </div>
+ </div>
+ <div id="pil" style="position:absolute;left:58px;top:360px;width:1804px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px"></div>
+ <div class="card" style="left:58px;top:680px;width:1804px;height:300px;--edge:#c9d2ef">
+  <div style="position:absolute;left:40px;top:40px;width:760px">
+   <div style="font:800 44px Poppins;color:var(--navy)">Thank you · Team <span class="x3 o" style="font-size:44px">GANDIV</span></div>
+   <p style="font-size:21px;margin-top:14px">Ready for questions and a live attack demo on our tabletop plant.</p>
+   <div style="font:800 26px Poppins;color:var(--grn);margin-top:22px">One aim. Zero misses.</div>
+  </div>
+  <div id="links" style="position:absolute;right:40px;top:26px;display:flex;gap:34px"></div>
+ </div>
+ <div class="foot">Central India Hackathon 4.0 • DeepTech</div><div class="pg">07</div>
+</section>
+
+<script>
+const I=(id,cls,sm)=>`<div class="ic ${sm?'sm ':''}${cls}"><svg><use href="#${id}"/></svg></div>`;
+const $=id=>document.getElementById(id);
+// s1 members
+$('mem').innerHTML=[1,2,3,4].map(i=>`<div class="key" style="--f:#f3f5fb;--e:#cfd6ea;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;padding:10px 14px;height:62px"><span class="chip o" style="padding:4px 11px">${i}</span><span style="font:600 17px Inter;color:#b4bad0"></span></div>`).join('');
+// s2 stats
+const st=[['29.44 lakh','cyber incidents handled by CERT-In in 2025','up from 20.41 lakh in 2024','n','chart','#b9c6f2'],
+ ['~2 lakh','attack attempts on India’s power sector in 8–10 days','Operation Sindoor, May 2025 (Union Power Minister)','o','bolt','#f5c9a6'],
+ ['₹1 Cr+','starting price of a leading imported OT-security tool','out of reach for state DISCOMs &amp; small water plants','g','rupee','#a9dcbc']];
+$('stats').innerHTML=st.map((s,i)=>`<div class="card" style="left:${58+i*610}px;top:200px;width:584px;height:230px;--edge:${s[5]}"><div style="display:flex;gap:22px;padding:30px 30px"><div class="ic ${s[3]}" style="width:86px;height:86px"><svg style="width:46px;height:46px"><use href="#${s[4]}"/></svg></div><div><div class="x3 ${s[3]}" style="font-size:62px">${s[0]}</div><p style="font-weight:700;font-size:19px;margin-top:14px">${s[1]}</p><p class="m" style="font-size:15px">${s[2]}</p></div></div></div>`).join('');
+$('who').innerHTML=[['monitor','c','Shift operators','see only the HMI; a spoofed value looks normal'],['shield','v','Plant CISOs','must prove continuous monitoring (CEA 2026)'],['building','o','DISCOMs &amp; water boards','no budget for crore-rupee imported tools'],['users','g','Citizens','pay the price in blackouts and water cuts']]
+ .map(w=>`<div class="row" style="gap:14px;align-items:flex-start">${I(w[0],w[1],1)}<div><div style="font:700 18px Inter">${w[2]}</div><div class="m" style="font:500 15.5px/1.35 Inter">${w[3]}</div></div></div>`).join('');
+$('why').innerHTML=[['Industrial protocols','decode Modbus / DNP3 traffic, not web traffic'],['Physics-aware AI','learn how a tank, pump or turbine must behave'],['Edge hardware','run models on a ₹10k board, on site, offline'],['Compliance by design','CEA 2026 monitoring + CERT-In 6-hour reporting']]
+ .map(w=>`<div style="border-left:4px solid #ffd27a;padding-left:14px"><div style="font:700 18px Inter;color:#ffd27a">${w[0]}</div><div style="font:500 15.5px/1.35 Inter;color:#dfe4ff">${w[1]}</div></div>`).join('');
+const li=(t,ok)=>`<div style="display:flex;gap:10px;font:500 16px/1.35 Inter"><b style="color:${ok?'#17914a':'#e0620f'};font-size:17px">${ok?'✓':'✕'}</b><span>${t}</span></div>`;
+$('cov').innerHTML=['IT firewalls &amp; antivirus on office networks','Large central utilities piloting OT security centres','CERT-In &amp; NCIIPC advisories after incidents'].map(t=>li(t,1)).join('');
+$('exp').innerHTML=['Modbus has no login: anyone can send commands','Sensor spoofing hides attacks from operators','Small plants have no affordable OT monitoring'].map(t=>li(t,0)).join('');
+// s3 flow
+const fl=[['01','Field','PLC · sensors · pump','factory','o','#fdeadd','#f0b98f'],['02','DRISHTI','Pi 5 on a mirror port','radio','c','#e6f4fb','#9fd3e6'],['03','Detectors','NETRA · PRANA · rules','eye','v','#efeafd','#c4b2f3'],['04','DHARMA','score 0–100','target','r','#ffecec','#f2b0b0'],['05','VANI','Hindi · Marathi · English','chat','y','#fff5d9','#efd27f'],['06','KURUKSHETRA','dashboard · CERT-In draft','monitor','n','#e9edff','#b9c6f2'],['07','Operator','reviews &amp; decides','user','g','#e5f6ea','#a9dcbc']];
+const fw=228,fg=34;
+$('flow').innerHTML=fl.map((f,i)=>`<div class="key" style="position:absolute;left:${i*(fw+fg)}px;top:0;width:${fw}px;height:138px;--f:${f[5]};--e:${f[6]};justify-content:flex-start;padding:14px 16px"><div class="row" style="gap:12px">${I(f[3],f[4],1)}<div><div style="font:800 14px Poppins;color:var(--mute)">${f[0]}</div><div style="font:800 ${f[1].length>9?16:20}px Poppins;color:var(--navy)">${f[1]}</div></div></div><div style="font:500 15px/1.3 Inter;color:var(--ink);margin-top:10px">${f[2]}</div></div>`+(i<6?`<div style="position:absolute;left:${i*(fw+fg)+fw+3}px;top:56px;font:900 26px Poppins;color:var(--saf);text-shadow:0 3px 0 #a8460a">➜</div>`:'')).join('');
+const pts=(arr,c)=>arr.map(v=>`<div class="row" style="gap:16px;align-items:flex-start">${I(v[0],c)}<div><div style="font:700 20px Inter;color:var(--ink)">${v[1]}</div><div class="m" style="font:500 16.5px/1.4 Inter;margin-top:3px">${v[2]}</div></div></div>`).join('');
+$('val').innerHTML=pts([['rupee','A fraction of the cost','₹25–40k edge kit per site vs ₹1 Cr+ imported suites'],['lock','Zero risk to the plant','listens on a mirror port; it can never send a command'],['chat','Readable by the shift','alerts in the operator’s language, naming the sensor and the cause']],'g');
+$('inn').innerHTML=pts([['cpu','Cyber + physics on a ₹10k board','both brains run quantised (ONNX) on a Raspberry Pi 5'],['shield','LLM explains, never decides','an offline model only words the alert; detectors decide'],['file','Compliance built in','MITRE ATT&amp;CK-for-ICS tags + auto CERT-In 6-hour report draft']],'o');
+// s4 iso stack
+const L=[['Field / OT','OpenPLC · Modbus/TCP · pump &amp; sensor','#f07a1e','#a8460a'],['Edge · DRISHTI','Raspberry Pi 5 · mirror port · Scapy','#17914a','#0b5a2b'],['AI detection','Isolation Forest · LSTM · rules','#6a43d6','#3a1f8a'],['Fusion · DHARMA','cyber-physical score 0–100','#d63c3c','#8f1f1f'],['Data layer','Redis Streams · TimescaleDB · Postgres','#3a4a6b','#1e2840'],['Explain · VANI','SHAP · ATT&amp;CK for ICS · offline LLM','#c08a12','#7a5605'],['KURUKSHETRA','FastAPI · WebSocket · dashboard','#1f4fd1','#0f2a80']];
+const iso=$('iso');
+iso.innerHTML='<div id="stk" style="position:absolute;left:40px;top:40px;width:300px;height:620px"></div><svg id="lead" style="position:absolute;inset:0;width:820px;height:700px;overflow:visible"></svg><div id="lbl"></div>';
+const stk=$('stk');
+L.slice().reverse().forEach((l,ri)=>{const i=L.length-1-ri;const top=i*86;
+ stk.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:0;top:${top}px;width:300px;height:170px;"><div class="pl" data-i="${i}" style="position:absolute;left:62px;top:-28px;width:170px;height:170px;transform:rotateX(60deg) rotateZ(-45deg);border-radius:14px;background:linear-gradient(135deg,${l[2]},${l[3]});box-shadow:${Array.from({length:16},(_,k)=>`-${k+1}px ${k+1}px 0 ${l[3]}`).join(',')},-26px 30px 30px rgba(0,0,0,.25)"><div style="position:absolute;inset:14px;border-radius:9px;border:2px solid rgba(255,255,255,.45)"></div></div></div>`)});
+// s4 stack
+const SK=[['Hardware','o',['Raspberry Pi 5','OpenPLC','Managed switch','Pump + sensor']],['AI / ML','v',['scikit-learn','PyTorch LSTM','ONNX Runtime','SHAP']],['Backend &amp; data','n',['Python','FastAPI','Redis','PostgreSQL']],['App &amp; ops','g',['Streamlit / React','Ollama LLM','Prometheus','Grafana']]];
+$('stack').innerHTML=SK.map(s=>`<div><div style="font:700 15px Poppins;color:var(--mute);margin-bottom:8px">${s[0]}</div><div style="display:flex;flex-wrap:wrap;gap:10px">${s[2].map(t=>`<span class="chip ${s[1]}" style="font-size:14px">${t}</span>`).join('')}</div></div>`).join('');
+$('risk').innerHTML=[['Pi overload','1-s windows + quantised models'],['False alarms','3 detectors must agree'],['Stealth attack','PRANA checks physics'],['Plant safety','passive tap, never transmits']]
+ .map(r=>`<div style="display:grid;grid-template-columns:170px 26px 1fr;align-items:center;gap:6px"><div class="key" style="--f:#fdeadd;--e:#f0b98f;padding:8px 12px;font:700 14.5px Inter;color:#8a3a0c">${r[0]}</div><b style="color:var(--saf);font-size:20px;text-align:center">➜</b><div class="key" style="--f:#e5f6ea;--e:#a9dcbc;padding:8px 12px;font:600 14.5px Inter;color:#0e5a2e">${r[1]}</div></div>`).join('');
+// s5 impact
+const IM=[['Technical','n','#b9c6f2','shield','Catches what IT tools miss','Network + physics fusion flags command injection and sensor spoofing, with zero risk to running equipment.'],
+ ['Economic','g','#a9dcbc','rupee','Security smaller plants can afford','₹25–40k edge kit per site instead of ₹1 Cr+ suites; one avoided outage pays for many sites.'],
+ ['Social &amp; regulatory','o','#f5c9a6','users','Safer power &amp; water for citizens','Alerts in Hindi / Marathi / English; CEA 2026 monitoring and CERT-In 6-hour reporting built in.']];
+$('imp').innerHTML=IM.map((m,i)=>`<div class="card" style="left:${58+i*462}px;top:200px;width:438px;height:420px;--edge:${m[2]}"><div style="padding:32px 30px">${I(m[3],m[1])}<div class="lab" style="margin-top:24px;color:var(--mute)">${m[0]} impact</div><div class="h" style="font-size:29px;margin:8px 0 14px">${m[4]}</div><p style="font-size:20px;line-height:1.5">${m[5]}</p></div></div>`).join('');
+$('sdg').innerHTML=[['9','Industry, innovation &amp; infrastructure','#f36d25'],['7','Affordable &amp; clean energy','#e7b10a'],['6','Clean water &amp; sanitation','#26bde2']]
+ .map(s=>`<div style="display:flex;gap:16px;align-items:center"><div style="width:78px;height:78px;border-radius:16px;background:${s[2]};display:grid;place-items:center;font:800 40px Poppins;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 7px 0 rgba(0,0,0,.35),0 12px 18px rgba(0,0,0,.3);flex:none">${s[0]}</div><div><div style="font:800 17px Poppins;color:#ffd27a">SDG ${s[0]}</div><div style="font:500 17px/1.3 Inter;color:#eef1ff">${s[1]}</div></div></div>`).join('');
+$('fea').innerHTML=[['₹16–23k','Prototype cost','Pi 5, OpenPLC rig, switch, pump &amp; sensor','o'],['100%','Open-source stack','Python, PyTorch, ONNX, FastAPI, Ollama','g'],['1 → 1000s','Scalability','one pump today; substations next via DNP3 / IEC 61850','n'],['2 brains','Innovation','cyber + physics fusion on a ₹10k edge board','o']]
+ .map(f=>`<div><div class="x3 ${f[3]}" style="font-size:52px">${f[0]}</div><div style="font:700 20px Inter;margin-top:18px">${f[1]}</div><div class="m" style="font:500 16px/1.35 Inter;margin-top:4px">${f[2]}</div></div>`).join('');
+$('prove').innerHTML=[['Precision / recall','HAI test split + rig'],['False-positive rate','normal rig runs'],['Detection delay','attack → alert, seconds'],['Throughput','records/s on the Pi 5']]
+ .map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;font:500 16px Inter;border-bottom:1px dashed #dde2ef;padding-bottom:7px"><b>${r[0]}</b><span class="m">${r[1]}</span></div>`).join('');
+// s6 revenue
+const RV=[['Per-site edge kit','₹25–40k','one-time, per substation or plant','factory','o','#f5c9a6'],['Annual subscription','₹3–5 L','per site per year: monitoring, updates, support','coin','g','#a9dcbc'],['Enterprise licence','Custom','state DISCOMs, PSUs, industrial parks','building','n','#b9c6f2'],['Compliance add-on','Per report','CEA audit pack + CERT-In drafts','file','v','#c4b2f3']];
+$('rev').innerHTML=RV.map((r,i)=>`<div class="card" style="left:${58+(i%2)*612}px;top:${200+Math.floor(i/2)*218}px;width:588px;height:196px;--edge:${r[5]}"><div style="display:flex;gap:20px;padding:26px 28px">${I(r[3],r[4])}<div><div style="font:700 20px Inter">${r[0]}</div><div class="x3 ${r[4]=='v'?'n':r[4]}" style="font-size:46px;margin:8px 0 6px">${r[1]}</div><div class="m" style="font:500 16px Inter">${r[2]}</div></div></div></div>`).join('');
+$('fund').innerHTML=['STBIF incubation','Startup India Seed Fund','C3iHub, IIT Kanpur','iDEX'].map(t=>`<span class="chip y" style="color:#3b2a00;font-size:14px">${t}</span>`).join('');
+$('road').innerHTML=[['0–6 mo','Pilot','college plant or municipal water works; incubate at STBIF','n'],['6–12 mo','Paid pilots','3–5 sites; add DNP3 &amp; IEC 104; asset inventory','g'],['12–18 mo','Learn together','federated learning across plants; digital-twin replay','o'],['18–24 mo','Certify &amp; scale','IEC 62443 hardening; state SOC &amp; CERT-In integration','v']]
+ .map((r,i)=>`<div style="text-align:center"><div class="ic ${r[3]}" style="margin:0 auto;width:72px;height:72px;border-radius:50%"><span style="font:800 24px Poppins;color:#fff">0${i+1}</span></div><div style="font:800 17px Poppins;color:var(--saf);margin-top:22px">${r[0]}</div><div style="font:800 22px Poppins;color:var(--navy)">${r[1]}</div><div class="m" style="font:500 16px/1.35 Inter;margin-top:4px">${r[2]}</div></div>`).join('');
+// s7 pillars
+$('pil').innerHTML=[['01','The gap','Unseen OT attacks','Modbus trusts everyone; spoofed sensors fool the screen.','alert','o','#f5c9a6'],['02','The engine','Network + physics','NETRA, PRANA and rules, fused by DHARMA on a Pi 5.','cpu','n','#b9c6f2'],['03','The impact','Safer grid &amp; water','Vernacular alerts, CEA-ready logs, 6-hour CERT-In draft.','shield','g','#a9dcbc'],['04','The scale','₹25–40k per site','From one pump to state-wide substations.','rocket','v','#c4b2f3']]
+ .map(p=>`<div class="card" style="position:relative;height:270px;--edge:${p[6]}"><div style="padding:26px 26px">${I(p[4],p[5])}<div class="lab" style="margin-top:18px;color:var(--mute)">${p[0]} · ${p[1]}</div><div class="h" style="font-size:25px;margin:4px 0 8px">${p[2]}</div><p style="font-size:17px" class="m">${p[3]}</p></div></div>`).join('');
+$('links').innerHTML=[['System design (Eraser)',null],['Live architecture','qr_live.png'],['Prototype demo',null]]
+ .map(l=>`<div style="text-align:center;width:200px">${l[1]?`<div style="width:190px;height:190px;margin:0 auto;background:#fff;border-radius:16px;padding:10px;border:1px solid #e4e8f3;box-shadow:0 7px 0 #d7dcec,0 14px 22px rgba(22,35,107,.15)"><img src="${l[1]}" style="width:100%;height:100%"></div>`:`<div class="qrf" style="width:190px;height:190px;margin:0 auto">QR<small>paste QR</small></div>`}<div style="font:700 16px Inter;margin-top:12px">${l[0]}</div><div style="height:22px"></div></div>`).join('');
+// iso labels after layout
+requestAnimationFrame(()=>{const box=iso.getBoundingClientRect(),svg=$('lead');let h='';
+ document.querySelectorAll('.pl').forEach(p=>{const i=+p.dataset.i,r=p.getBoundingClientRect(),cx=r.right-box.left-6,cy=r.top-box.top+r.height/2,ty=40+i*86+24+20,tx=430;
+  h+=`<path d="M${cx} ${cy} L${tx-20} ${ty} L${tx} ${ty}" fill="none" stroke="${L[i][3]}" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="5" fill="${L[i][2]}"/>`;
+  $('lbl').insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${tx+8}px;top:${ty-24}px;width:360px"><div style="font:800 19px Poppins;color:${L[i][3]}">${String(i+1).padStart(2,'0')} · ${L[i][0]}</div><div class="m" style="font:500 15px Inter">${L[i][1]}</div></div>`)});
+ svg.innerHTML=h;document.body.dataset.ready=1});
+</script>
+</body></html>
