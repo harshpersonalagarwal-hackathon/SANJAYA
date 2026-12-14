@@ -1,0 +1,148 @@
+// SANJAYA by Team GANDIV - paste into Eraser > Diagram as code (cloud architecture)
+direction right
+
+Red Team [icon: user, color: purple]
+Shift Operator [icon: user, color: purple]
+Plant CISO [icon: user, color: purple]
+
+Field - OT network [color: orange] {
+  HMI SCADA [icon: monitor, label: "HMI / SCADA"]
+  PLC RTU [icon: cpu, label: "PLC / RTU"]
+  Level Sensor [icon: thermometer, label: "Level sensor"]
+  Pump Relay [icon: settings, label: "Pump + relay"]
+}
+
+Offline training [color: yellow] {
+  HAI Dataset [icon: database, label: "HAI dataset"]
+  Edge IIoTset [icon: database, label: "Edge-IIoTset"]
+  Training Pipeline [icon: cpu, label: "Training pipeline"]
+  ONNX Export [icon: package, label: "ONNX export"]
+}
+
+DRISHTI edge node Pi 5 [color: green] {
+  Mirror Port [icon: git-branch, label: "Mirror (SPAN) port"]
+  Packet Capture [icon: download, label: "Packet capture"]
+  Protocol Parser [icon: code, label: "Protocol parser"]
+  Feature Builder [icon: sliders, label: "Feature builder"]
+  Tag Extractor [icon: activity, label: "Tag extractor"]
+  Edge Buffer [icon: inbox, label: "Edge buffer"]
+}
+
+Stream and data [color: gray] {
+  Redis Streams [icon: layers, label: "Redis Streams"]
+  TimescaleDB [icon: clock, label: "TimescaleDB"]
+  PostgreSQL [icon: database, label: "PostgreSQL"]
+  Model Registry [icon: archive, label: "Model registry"]
+}
+
+AI detection [color: brown] {
+  Rule Sentinel [icon: list, label: "Rule sentinel"]
+  NETRA [icon: eye, label: "NETRA"]
+  PRANA [icon: activity, label: "PRANA"]
+  Drift Monitor [icon: trending-up, label: "Drift monitor"]
+}
+
+Fusion and explain [color: purple] {
+  DHARMA Fusion [icon: target, label: "DHARMA fusion"]
+  Explainer [icon: search, label: "Explainer"]
+  ATTCK ICS Mapper [icon: map-pin, label: "ATT&CK-ICS mapper"]
+  VANI LLM [icon: message-square, label: "VANI LLM"]
+}
+
+API and response [color: teal] {
+  FastAPI [icon: server, label: "FastAPI"]
+  WebSocket Hub [icon: radio, label: "WebSocket hub"]
+  Playbook Advisor [icon: book-open, label: "Playbook advisor"]
+  CERTIn Drafter [icon: file-text, label: "CERT-In drafter"]
+}
+
+KURUKSHETRA dashboard [color: red] {
+  Plant Map [icon: map, label: "Live plant map"]
+  Alert Queue [icon: bell, label: "Alert queue"]
+  Alert Detail [icon: file-text, label: "Alert detail"]
+  Evaluation Panel [icon: bar-chart-2, label: "Evaluation panel"]
+}
+
+Monitoring and security [color: pink] {
+  Prometheus Grafana [icon: activity, label: "Prometheus + Grafana"]
+  Audit Log [icon: lock, label: "Audit log"]
+  Edge Heartbeat [icon: heart, label: "Edge heartbeat"]
+}
+
+External [color: gray] {
+  CERT In [icon: flag, label: "CERT-In"]
+}
+
+// Normal minute: data from the plant to the screen
+Level Sensor > PLC RTU: 1 level 55%
+HMI SCADA > PLC RTU: 2 pump ON
+PLC RTU > Pump Relay: 3 actuate
+PLC RTU > Mirror Port: 4 mirrored
+Mirror Port > Packet Capture: 5 copy of packets
+Packet Capture > Protocol Parser: 6 raw frames
+Protocol Parser > Feature Builder: 7 decoded msgs
+Protocol Parser > Tag Extractor: 8 register values
+Feature Builder > Edge Buffer: 9 features
+Tag Extractor > Edge Buffer: 10 tags
+Edge Buffer > Redis Streams: 11 publish
+Redis Streams > Rule Sentinel: 12 subscribe
+Redis Streams > NETRA: 13 flow windows
+Redis Streams > PRANA: 14 tag series
+Redis Streams > TimescaleDB: 15 store tags
+Rule Sentinel > DHARMA Fusion: 16 rule hits
+NETRA > DHARMA Fusion: 17 net score
+PRANA > DHARMA Fusion: 18 physics error
+DHARMA Fusion > WebSocket Hub: 19 live score
+WebSocket Hub > Plant Map: 20 plant status
+Plant Map > Shift Operator: 21 all clear
+
+// Attack: forged pump command + spoofed sensor
+Red Team > PLC RTU: 1 forged write
+Red Team > Level Sensor: 2 spoofed level
+PLC RTU > Mirror Port: 3 mirrored
+Mirror Port > Packet Capture: 4 copy of packets
+Packet Capture > Protocol Parser: 5 raw frames
+Protocol Parser > Feature Builder: 6 decoded msgs
+Protocol Parser > Tag Extractor: 7 register values
+Feature Builder > Edge Buffer: 8 features
+Tag Extractor > Edge Buffer: 9 tags
+Edge Buffer > Redis Streams: 10 publish
+Redis Streams > Rule Sentinel: 11 subscribe
+Redis Streams > NETRA: 12 flow windows
+Redis Streams > PRANA: 13 tag series
+Rule Sentinel > DHARMA Fusion: 14 rule hits
+NETRA > DHARMA Fusion: 15 net score
+PRANA > DHARMA Fusion: 16 physics error
+DHARMA Fusion > Explainer: 17 high score
+Explainer > ATTCK ICS Mapper: 18 top factors
+ATTCK ICS Mapper > VANI LLM: 19 technique + tags
+VANI LLM > PostgreSQL: 20 save alert
+VANI LLM > WebSocket Hub: 21 push alert
+WebSocket Hub > Alert Queue: 22 new alert
+Alert Queue > Shift Operator: 23 Hindi + English
+Shift Operator > FastAPI: 24 acknowledge
+FastAPI > Playbook Advisor: 25 get advice
+Playbook Advisor > Alert Detail: 26 suggested checks
+FastAPI > CERTIn Drafter: 27 draft report
+CERTIn Drafter > Plant CISO: 28 PDF draft
+Plant CISO > CERT In: 29 submit ≤ 6 h
+FastAPI > Audit Log: 30 log action
+
+// Training and safe model updates
+HAI Dataset > Training Pipeline: 1 physics data
+Edge IIoTset > Training Pipeline: 2 traffic data
+TimescaleDB > Training Pipeline: 3 rig normal data
+Training Pipeline > ONNX Export: 4 models
+ONNX Export > Model Registry: 5 register v1
+Model Registry > NETRA: 6 deploy
+Model Registry > PRANA: 7 deploy
+Training Pipeline > Evaluation Panel: 8 P · R · F1
+DHARMA Fusion > Drift Monitor: 9 score history
+Drift Monitor > Training Pipeline: 10 retrain request
+
+// Monitoring and audit
+Edge Buffer > Edge Heartbeat: 1 heartbeat
+Edge Heartbeat > Prometheus Grafana: 2 up / down
+WebSocket Hub > Prometheus Grafana: 3 latency
+FastAPI > Audit Log: 4 log action
+Audit Log > Plant CISO: 5 audit trail
