@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANJAYA architecture</title>
+<meta name="claude:search" content="A playable system-architecture diagram for SANJAYA, an edge-AI cyber-physical threat detection system for power and water control networks. Pick a scenario (normal flow, attack, training, monitoring) and press play to watch numbered steps animate packets from field devices through edge, data, AI, explain, API and front-end layers; tap any box for details. Includes a step table and copyable Eraser diagram-as-code so students can redraw it. Dark Eraser-style canvas with coloured layer groups.">
+<style>
+:root{color-scheme:dark;--bg:#151517;--pan:#1f1f23;--ink:#f2f2f2;--mute:#a7a7b0;--y:#ffd75a;--hot:#ff6b3d;--cy:#38d6e8;--line:#3b3b44}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.08}
+.w{max-width:1240px;margin:0 auto;padding:0 14px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:20px 0 10px}
+header h1{font-size:clamp(28px,5vw,44px)}
+header h1 b{color:var(--hot)}
+header p{color:var(--mute);margin:8px 0 0;max-width:70ch}
+</style>
+<header class="w">
+  <h1>SANJAYA <b>·</b> live architecture</h1>
+  <p>Pick a scenario, press play, and watch each numbered step move from start to end. Tap any box to see what it does. Everything below the diagram is the drawing guide for Eraser.</p>
+</header>
+
+<style>
+.bar{background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs button{background:var(--pan);color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#111}
+button{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:0;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.ctl button{background:var(--pan);color:var(--ink);border:1px solid var(--line)}
+#play{background:var(--hot);color:#fff;border:0;min-width:96px}
+select{font:16px inherit;font-family:inherit;min-height:44px;background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 8px}
+@media(min-width:900px){.bar{position:sticky;top:0;z-index:5}}
+#cap{margin-top:8px;background:var(--pan);border-radius:10px;padding:10px 12px;font-size:15px;min-height:64px}
+#cap b{color:var(--y)}
+</style>
+<div class="bar">
+ <div class="w">
+  <div class="row tabs" id="tabs"></div>
+  <div class="row ctl" style="margin-top:8px">
+    <button id="prev" aria-label="Previous step">◀ Step</button>
+    <button id="play">▶ Play</button>
+    <button id="next" aria-label="Next step">Step ▶</button>
+    <button id="all">Show all arrows</button>
+    <select id="spd" aria-label="Speed"><option value="2600">Slow</option><option value="1700" selected>Normal</option><option value="1000">Fast</option></select>
+    <button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button>
+  </div>
+  <div id="cap" aria-live="polite"></div>
+ </div>
+</div>
+
+<style>
+.stage{overflow:auto;background:#1b1b1e;border-block:1px solid var(--line);-webkit-overflow-scrolling:touch}
+#svg{display:block;width:100%;height:auto;min-width:340px}
+.grp rect{stroke:#fff;stroke-opacity:.85;stroke-width:2}
+.grp text{fill:#fff;font:700 17px Inter,system-ui,sans-serif}
+.nd{cursor:pointer}
+.nd rect,.nd circle{fill:#26262b;stroke:#e9e9e9;stroke-width:1.4;transition:stroke .25s,fill .25s}
+.nd .t{fill:#fff;font:600 14px Inter,system-ui,sans-serif}
+.nd .s{fill:var(--y);font:400 11.5px Inter,system-ui,sans-serif}
+.nd.on rect,.nd.on circle{stroke:var(--cy);stroke-width:3;fill:#123038}
+.nd.sel rect,.nd.sel circle{stroke:var(--y);stroke-width:3}
+.nd.atk rect,.nd.atk circle{stroke:var(--hot)}
+.e path{fill:none;stroke:#cfcfd6;stroke-width:1.4;opacity:.25;transition:opacity .25s,stroke .25s}
+.e .lb{fill:#d9d9de;font:500 11px Inter,system-ui,sans-serif;opacity:.3}
+.e .bg{fill:#1b1b1e;opacity:.3}
+.e circle.bd{fill:#7a4a2a;stroke:#f0b48a;opacity:.4}
+.e .bn{fill:#fff;font:700 10px Inter,system-ui,sans-serif;opacity:.5}
+.e.done path{opacity:.55}
+.e.on path{stroke:var(--cy);stroke-width:3;opacity:1}
+.e.on.a path{stroke:var(--hot)}
+.e.on .lb,.e.on .bn,.e.on .bg,.e.on circle.bd,.e.done .lb,.e.done .bn,.e.done circle.bd{opacity:1}
+.e.on .bg,.e.done .bg{opacity:.9}
+.allv .e path{opacity:.85}.allv .e .lb,.allv .e .bn,.allv .e circle.bd,.allv .e .bg{opacity:1}
+.pk{fill:var(--cy)}.pk.a{fill:var(--hot)}
+</style>
+<div class="stage" id="stage">
+<svg id="svg" viewBox="170 70 1710 1160" role="img" aria-label="SANJAYA system architecture with animated data flow">
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#cfcfd6"/></marker>
+ <marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38d6e8"/></marker></defs>
+ <g id="gG"></g><g id="gE"></g><g id="gN"></g><g id="gL"></g><g id="gP"></g>
+</svg>
+</div>
+
+<style>
+.info{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 0}
+@media(min-width:900px){.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--pan);border-radius:12px;padding:14px}
+.card h2{font-size:22px;margin-bottom:8px}
+#det b{color:var(--y)}
+#det p{margin:4px 0}
+.leg{display:flex;flex-wrap:wrap;gap:8px}
+.leg span{display:inline-flex;align-items:center;gap:6px;font-size:14px;background:#2a2a30;border-radius:8px;padding:4px 8px}
+.leg i{width:14px;height:14px;border-radius:3px;border:1px solid #fff;display:inline-block}
+</style>
+<section class="w info">
+ <div class="card" id="det"><h2>Tap a box</h2><p style="color:var(--mute)">Every component shows its job, inputs, outputs and the tool to build it with.</p></div>
+ <div class="card"><h2>Layers and colours</h2><div class="leg" id="leg"></div>
+ <p style="color:var(--mute);font-size:14px;margin:10px 0 0">Arrows: cyan = normal data, orange = attack path. Numbers on arrows are the step numbers below. Attack scores shown are illustrative, not measured.</p></div>
+</section>
+
+<style>
+.guide h2{font-size:28px;margin:18px 0 10px}
+.guide ol{padding-left:20px;margin:0}
+.guide li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--y);font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+#code{background:#0e0e10;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.45;max-height:420px;margin:0}
+.cp{background:var(--ink);color:#111;margin:8px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:400}}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="w guide">
+ <h2>How to draw this in Eraser</h2>
+ <ol>
+  <li><b>Fastest:</b> open a new Eraser file, add a <i>Diagram</i>, choose diagram-as-code, paste the code below. Eraser lays it out; then drag groups into the grid shown here.</li>
+  <li><b>By hand:</b> set a dark canvas. Draw the 9 groups as big rounded rectangles in a 4 × 2 grid (top row: Field, Edge, AI detection, API + Front end; bottom row: Training, Data, Explain, Monitoring). Put the 4 people as circles along the top.</li>
+  <li>Inside each group add the boxes from the component table, white outline, white title, yellow subtitle.</li>
+  <li>Draw arrows from the step table, one scenario at a time, and put the step number in a small circle on each arrow (N1…N16, A1…A16, T1…T5, M1…M6).</li>
+ </ol>
+
+ <h2>Component table</h2>
+ <div class="scroll"><table class="stack" id="ctab"><thead><tr><th>Group</th><th>Box</th><th>Subtitle</th><th>Job</th></tr></thead><tbody></tbody></table></div>
+
+ <h2>Step table (all arrows)</h2>
+ <div class="scroll"><table class="stack" id="stab"><thead><tr><th>Step</th><th>From</th><th>To</th><th>Arrow label</th></tr></thead><tbody></tbody></table></div>
+
+ <h2>Eraser diagram-as-code</h2>
+ <button class="cp" id="copy">Copy code</button>
+ <pre id="code"></pre>
+</section>
+<footer class="w">SANJAYA · Team GANDIV · Central India Hackathon 4.0. High-level design; all detection numbers must be measured by the team before showing judges.</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const G=[
+ {id:'field',x:210,y:300,w:360,h:470,c:'#6b3a1f',t:'FIELD · OT network (L0–L2)',ic:'zap'},
+ {id:'edge',x:610,y:300,w:380,h:470,c:'#1f5a2e',t:'DRISHTI edge node · Pi 5',ic:'cpu'},
+ {id:'ai',x:1030,y:300,w:380,h:470,c:'#5a3a1a',t:'AI DETECTION',ic:'eye'},
+ {id:'api',x:1450,y:300,w:400,h:150,c:'#1f4f5a',t:'API GATEWAY',ic:'server'},
+ {id:'fe',x:1450,y:480,w:400,h:290,c:'#5c1f22',t:'KURUKSHETRA front end',ic:'monitor'},
+ {id:'train',x:210,y:810,w:360,h:400,c:'#4f4f1a',t:'OFFLINE TRAINING',ic:'layers'},
+ {id:'data',x:610,y:810,w:380,h:400,c:'#2a3346',t:'DATA LAYER',ic:'database'},
+ {id:'xpl',x:1030,y:810,w:380,h:400,c:'#45204f',t:'EXPLAIN & RESPOND',ic:'message-square'},
+ {id:'mon',x:1450,y:810,w:400,h:400,c:'#5a1f3e',t:'MONITORING & SECURITY',ic:'shield'}
+];
+const N=[
+ // actors
+ {id:'atk',k:'c',x:248,y:96,w:110,h:110,t:'Shatrughna',s:'red-team laptop',g:'',ic:'alert-triangle',d:['Attack simulator used only in the demo rig.','pymodbus scripts: forged write, sensor spoofing, replay.','Sends to: PLC and sensors.']},
+ {id:'ciso',k:'c',x:1248,y:96,w:110,h:110,t:'Plant CISO',s:'admin',g:'',ic:'user',d:['Owns compliance; signs the CERT-In report.','Gets: report draft, audit log.','Sends to: CERT-In.']},
+ {id:'op',k:'c',x:1520,y:96,w:110,h:110,t:'Shift operator',s:'control room',g:'',ic:'user',d:['Watches the plant map and alert queue.','Acknowledges alerts; decides action (human-in-the-loop).']},
+ {id:'cert',k:'c',x:1740,y:96,w:110,h:110,t:'CERT-In',s:'external',g:'',ic:'globe',d:['National incident response agency.','Receives incident report within 6 hours of noticing it.']},
+ // field
+ {id:'sen',x:230,y:350,t:'Sensors',s:'level · flow · pressure',g:'field',ic:'thermometer',d:['Measure the physical process.','Out: analog/digital values to PLC.','Demo: ultrasonic level sensor on a small tank.']},
+ {id:'act',x:230,y:480,t:'Actuators',s:'pump · valve',g:'field',ic:'settings',d:['Change the physical process.','In: commands from PLC.','Demo: 5 V pump through a relay.']},
+ {id:'plc',x:400,y:415,t:'PLC / RTU',s:'OpenPLC · Modbus/TCP',g:'field',ic:'cpu',d:['Runs control logic (keep tank between limits).','In: sensor values, HMI writes. Out: actuator commands, Modbus traffic.','Demo: OpenPLC runtime on a 2nd Pi or laptop.']},
+ {id:'hmi',x:400,y:580,t:'HMI / SCADA',s:'operator station',g:'field',ic:'monitor',d:['Legit operator commands to the PLC.','Demo: ScadaBR or a small Python HMI.']},
+ // edge
+ {id:'span',x:630,y:350,t:'Managed switch',s:'SPAN mirror port',g:'edge',ic:'git-branch',d:['Copies every PLC packet to the edge node.','Passive: SANJAYA never sends to the plant.']},
+ {id:'cap',x:820,y:350,t:'Packet capture',s:'read-only NIC',g:'edge',ic:'download',d:['Captures mirrored frames.','Tool: Scapy / pyshark (tshark).']},
+ {id:'par',x:630,y:470,t:'Protocol parser',s:'Modbus · DNP3',g:'edge',ic:'code',d:['Decodes function code, register, value, source IP.','Out: decoded messages.']},
+ {id:'fea',x:820,y:470,t:'Feature builder',s:'1-second windows',g:'edge',ic:'sliders',d:['Network features: packets/s, writes/s, new source, rare function code, inter-arrival time.']},
+ {id:'tag',x:630,y:590,t:'Tag extractor',s:'process values',g:'edge',ic:'activity',d:['Turns register reads into process tags: level, pump state, flow.','Feeds the physics brain.']},
+ {id:'buf',x:820,y:590,t:'Edge buffer',s:'store & forward',g:'edge',ic:'inbox',d:['Batches features + tags, keeps data if network drops.','Data stays on site (localisation).']},
+ // ai
+ {id:'rul',x:1050,y:350,t:'Rule sentinel',s:'write allow-list',g:'ai',ic:'list',d:['Deterministic checks: unknown writer, forbidden register, out-of-range setpoint.','Fast and easy to explain.']},
+ {id:'net',x:1240,y:350,t:'NETRA',s:'Isolation Forest + AE',g:'ai',ic:'eye',d:['Network brain (kept from IntelliGuard).','scikit-learn Isolation Forest + small autoencoder, exported to ONNX.']},
+ {id:'pra',x:1050,y:470,t:'PRANA',s:'LSTM physics forecaster',g:'ai',ic:'activity',d:['Predicts next sensor values from recent ones.','Big error between predicted and real = physics mismatch.','Trained on HAI + rig normal data.']},
+ {id:'dri',x:1240,y:470,t:'Drift monitor',s:'score distribution',g:'ai',ic:'trending-up',d:['Watches whether normal behaviour is slowly changing.','Asks for retraining when it does.']},
+ {id:'dha',x:1145,y:610,t:'DHARMA fusion',s:'cyber-physical score 0–100',g:'ai',ic:'target',d:['Combines rule, NETRA and PRANA into one score.','Threshold set on validation data; severity bands.']},
+ // api / fe
+ {id:'api',x:1470,y:350,t:'FastAPI REST',s:'JWT · role-based access',g:'api',ic:'server',d:['All dashboard actions go through here.','Roles: operator, CISO, viewer.']},
+ {id:'ws',x:1680,y:350,t:'WebSocket hub',s:'live push',g:'api',ic:'radio',d:['Pushes live scores and alerts to the browser.']},
+ {id:'map',x:1470,y:530,t:'Live plant map',s:'tank · pump · PLC',g:'fe',ic:'map',d:['Green / amber / red per asset, updated every second.']},
+ {id:'que',x:1680,y:530,t:'Alert queue',s:'severity sorted',g:'fe',ic:'bell',d:['New alerts appear here first.']},
+ {id:'adt',x:1470,y:660,t:'Alert detail',s:'Hindi · Marathi · English',g:'fe',ic:'file-text',d:['Top factors, ATT&CK-for-ICS tag, VANI text, suggested checks.']},
+ {id:'evp',x:1680,y:660,t:'Evaluation panel',s:'P · R · F1 · latency',g:'fe',ic:'bar-chart-2',d:['Measured metrics on HAI test split and on the rig.']},
+ // train
+ {id:'hai',x:230,y:860,t:'HAI dataset',s:'power-gen testbed',g:'train',ic:'database',d:['Open ICS dataset (GitHub/Kaggle) from a steam-turbine + hydro HIL testbed.','Used for PRANA.']},
+ {id:'eio',x:400,y:860,t:'Edge-IIoTset',s:'IIoT traffic incl. Modbus',g:'train',ic:'database',d:['Open IIoT traffic dataset, 14 attack types.','Used for NETRA.']},
+ {id:'rig',x:230,y:980,t:'Rig captures',s:'own normal data',g:'train',ic:'hard-drive',d:['Normal traffic and tags recorded from the team’s own rig.']},
+ {id:'trn',x:400,y:980,t:'Training pipeline',s:'PyTorch · scikit-learn',g:'train',ic:'cpu',d:['Train/validation/test split by time; no leakage.','Saves metrics for the evaluation panel.']},
+ {id:'onx',x:315,y:1100,t:'ONNX export',s:'quantised for Pi',g:'train',ic:'package',d:['Small, fast models for the edge node.']},
+ // data
+ {id:'red',x:630,y:860,t:'Redis Streams',s:'flows · tags · alerts',g:'data',ic:'layers',d:['Message bus between edge and models.']},
+ {id:'tsd',x:820,y:860,t:'TimescaleDB',s:'sensor time-series',g:'data',ic:'clock',d:['Stores tags and scores for charts and replay.']},
+ {id:'pg',x:630,y:980,t:'PostgreSQL',s:'assets · alerts · users',g:'data',ic:'database',d:['Alerts, acknowledgements, users, asset inventory.']},
+ {id:'reg',x:820,y:980,t:'Model registry',s:'ONNX + versions',g:'data',ic:'archive',d:['Which model version is live; rollback.']},
+ // xpl
+ {id:'shp',x:1050,y:860,t:'Explainer',s:'SHAP + tag deviation',g:'xpl',ic:'search',d:['Lists the top features and tags that caused the score.']},
+ {id:'mit',x:1240,y:860,t:'ATT&CK-ICS mapper',s:'technique lookup',g:'xpl',ic:'map-pin',d:['Maps the pattern to MITRE ATT&CK for ICS, e.g. Unauthorized Command Message, Spoof Reporting Message.']},
+ {id:'van',x:1050,y:980,t:'VANI LLM',s:'Ollama · offline',g:'xpl',ic:'message-square',d:['Small local language model writes 2-line alert text.','Only words the alert; never decides.']},
+ {id:'ply',x:1240,y:980,t:'Playbook advisor',s:'suggests, never acts',g:'xpl',ic:'book-open',d:['Suggested checks: switch pump to manual, verify level by sight glass.']},
+ {id:'rep',x:1145,y:1100,t:'CERT-In drafter',s:'6-hour report PDF',g:'xpl',ic:'file-text',d:['Fills the incident report template from the alert and audit data.']},
+ // mon
+ {id:'pro',x:1470,y:860,t:'Prometheus',s:'latency · queue depth',g:'mon',ic:'activity',d:['Collects system metrics: detection delay, records/s.']},
+ {id:'gra',x:1680,y:860,t:'Grafana',s:'metrics charts',g:'mon',ic:'bar-chart-2',d:['Charts for the team and judges.']},
+ {id:'aud',x:1470,y:980,t:'Audit log',s:'hash-chained',g:'mon',ic:'lock',d:['Every login, view, acknowledgement and report; tamper-evident.','Supports CEA 2026 audit needs.']},
+ {id:'hea',x:1680,y:980,t:'Edge heartbeat',s:'sensor health',g:'mon',ic:'heart',d:['Alerts if the edge node or mirror port goes silent.']}
+];
+N.forEach(n=>{if(!n.w){n.w=150;n.h=64}});
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+
+const SC={
+ normal:{name:'1 · Normal flow',p:'N',steps:[
+  ['Sensors report the tank level to the PLC.',[['sen','plc','process values']]],
+  ['The operator sends a legit command from the HMI.',[['hmi','plc','operator write']]],
+  ['The PLC drives the pump.',[['plc','act','actuate pump']]],
+  ['All PLC traffic is mirrored by the switch.',[['plc','span','traffic mirrored']]],
+  ['The edge node captures a read-only copy.',[['span','cap','copy of packets']]],
+  ['Frames are decoded.',[['cap','par','raw frames']]],
+  ['Network features and process tags are built.',[['par','fea','decoded msgs'],['par','tag','register values']]],
+  ['Features and tags are batched on the edge.',[['fea','buf','features'],['tag','buf','tags']]],
+  ['The edge publishes to the stream.',[['buf','red','publish']]],
+  ['The three detectors read the stream.',[['red','rul','subscribe'],['red','net','flows'],['red','pra','tags']]],
+  ['Sub-scores go to DHARMA fusion.',[['rul','dha','rule hits'],['net','dha','net score'],['pra','dha','physics error']]],
+  ['Score and tags are stored.',[['dha','tsd','store score']]],
+  ['Live score is pushed to the browser.',[['dha','ws','live score']]],
+  ['The plant map stays green.',[['ws','map','status: normal']]],
+  ['The operator watches.',[['map','op','all clear']]]
+ ]},
+ attack:{name:'2 · Attack',p:'A',a:1,steps:[
+  ['Shatrughna sends a forged Modbus write (pump ON) from an unknown laptop.',[['atk','plc','forged write']]],
+  ['…and spoofs the level sensor so the tank looks fine.',[['atk','sen','spoofed level']]],
+  ['The forged traffic is mirrored like any other packet.',[['plc','span','mirrored'],['span','cap','copy']]],
+  ['Decoded: write from a new source IP.',[['cap','par','frames'],['par','fea','new writer'],['par','tag','level falling?']]],
+  ['Published to the stream.',[['fea','buf','features'],['tag','buf','tags'],['buf','red','publish']]],
+  ['Rule: unknown writer. NETRA: rare. PRANA: pump ON but level not rising.',[['red','rul','unknown IP'],['red','net','rare code'],['red','pra','physics mismatch']]],
+  ['DHARMA fuses them: high score (illustrative 87/100).',[['rul','dha','hit'],['net','dha','0.71'],['pra','dha','high error']]],
+  ['Alert goes to the explainer.',[['dha','shp','top factors']]],
+  ['Mapped to ATT&CK for ICS: Unauthorized Command Message + Spoof Reporting Message.',[['shp','mit','pattern']]],
+  ['VANI writes the alert in Hindi and English.',[['mit','van','technique + tags']]],
+  ['Alert saved and pushed live.',[['van','pg','save alert'],['van','ws','push alert']]],
+  ['Alert queue and plant map turn red.',[['ws','que','new alert'],['ws','map','tank: red']]],
+  ['The operator reads the alert.',[['que','op','Hindi + English']]],
+  ['Operator acknowledges; advisor suggests checks (no automatic action).',[['op','api','acknowledge'],['api','ply','get advice'],['ply','adt','suggested checks']]],
+  ['CERT-In report is drafted for the CISO.',[['api','rep','draft report'],['rep','ciso','PDF draft']]],
+  ['CISO submits within 6 hours; every action is logged.',[['ciso','cert','submit ≤ 6 h'],['api','aud','log action']]]
+ ]},
+ train:{name:'3 · Training',p:'T',steps:[
+  ['Datasets and rig captures go into training.',[['hai','trn','physics data'],['eio','trn','traffic data'],['rig','trn','own normal']]],
+  ['Models are exported small for the Pi.',[['trn','onx','models']]],
+  ['Registered with a version.',[['onx','reg','register v1']]],
+  ['Deployed to the detectors.',[['reg','net','deploy'],['reg','pra','deploy']]],
+  ['Drift triggers safe retraining.',[['dri','trn','retrain request']]]
+ ]},
+ mon:{name:'4 · Monitoring',p:'M',steps:[
+  ['Edge node sends a heartbeat.',[['buf','hea','heartbeat']]],
+  ['Health and latency go to Prometheus.',[['hea','pro','up/down'],['ws','pro','latency']]],
+  ['Charts in Grafana.',[['pro','gra','metrics']]],
+  ['Detector scores feed drift monitor.',[['dha','dri','score history']]],
+  ['Every API call is logged.',[['api','aud','who · what · when']]],
+  ['CISO reviews the audit trail.',[['aud','ciso','audit report']]]
+ ]}
+};
+
+/* ---------- drawing ---------- */
+const gG=document.getElementById('gG'),gE=document.getElementById('gE'),gN=document.getElementById('gN'),gP=document.getElementById('gP'),gL=document.getElementById('gL');
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+
+G.forEach(g=>{const e=mk('g',{class:'grp'},gG);mk('rect',{x:g.x,y:g.y,width:g.w,height:g.h,rx:14,fill:g.c,'fill-opacity':.55},e);const t=mk('text',{x:g.x+14,y:g.y+26},e);t.textContent=g.t});
+
+N.forEach(n=>{const e=mk('g',{class:'nd',id:'n_'+n.id,tabindex:0,role:'button','aria-label':n.t},gN);
+ if(n.k=='c'){mk('circle',{cx:n.x+n.w/2,cy:n.y+n.h/2,r:n.w/2,fill:'#3a1f45'},e);const t=mk('text',{class:'t',x:n.x+n.w/2,y:n.y+n.h/2-2,'text-anchor':'middle'},e);t.textContent=n.t;const s=mk('text',{class:'s',x:n.x+n.w/2,y:n.y+n.h/2+15,'text-anchor':'middle'},e);s.textContent=n.s}
+ else{mk('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:8},e);const t=mk('text',{class:'t',x:n.x+n.w/2,y:n.y+26,'text-anchor':'middle'},e);t.textContent=n.t;const s=mk('text',{class:'s',x:n.x+n.w/2,y:n.y+46,'text-anchor':'middle'},e);s.textContent=n.s}
+ if(n.id=='atk')e.classList.add('atk');
+ const pick=()=>showNode(n);e.addEventListener('click',pick);e.addEventListener('keydown',ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();pick()}});
+});
+
+/* grid A* router: orthogonal lines that avoid boxes */
+const CS=10,GW=188,GH=124,BL=new Uint8Array(GW*GH);
+const cell=(x,y)=>[Math.max(0,Math.min(GW-1,Math.floor(x/CS))),Math.max(0,Math.min(GH-1,Math.floor(y/CS)))];
+const blockRect=(x,y,w,h,v)=>{const [a,b]=cell(x,y),[c,d]=cell(x+w,y+h);for(let j=b;j<=d;j++)for(let i=a;i<=c;i++)BL[j*GW+i]=v};
+N.forEach(n=>blockRect(n.x-8,n.y-8,n.w+16,n.h+16,1));
+G.forEach(g=>blockRect(g.x+6,g.y+4,g.t.length*10.5+16,30,1));
+let USED;
+function astar(a,b){
+ const inA=(i,j)=>{const x=i*CS+5,y=j*CS+5;return x>=a.x-8&&x<=a.x+a.w+8&&y>=a.y-8&&y<=a.y+a.h+8};
+ const inB=(i,j)=>{const x=i*CS+5,y=j*CS+5;return x>=b.x-8&&x<=b.x+b.w+8&&y>=b.y-8&&y<=b.y+b.h+8};
+ const [si,sj]=cell(a.x+a.w/2,a.y+a.h/2),[ti,tj]=cell(b.x+b.w/2,b.y+b.h/2);
+ const D=[[1,0],[-1,0],[0,1],[0,-1]],S=GW*GH*4,g=new Float32Array(S).fill(1e9),from=new Int32Array(S).fill(-1);
+ const heap=[];const push=(f,s)=>{heap.push([f,s]);let k=heap.length-1;while(k>0){const p=(k-1)>>1;if(heap[p][0]<=heap[k][0])break;[heap[p],heap[k]]=[heap[k],heap[p]];k=p}};
+ const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let k=0;for(;;){let l=2*k+1,r=l+1,m=k;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m==k)break;[heap[m],heap[k]]=[heap[k],heap[m]];k=m}}return top};
+ for(let d=0;d<4;d++){const st=(sj*GW+si)*4+d;g[st]=0;push(Math.abs(ti-si)+Math.abs(tj-sj),st)}
+ let end=-1;
+ while(heap.length){const [,st]=pop(),c=st>>2,d=st&3,i=c%GW,j=(c/GW)|0;
+  if(i==ti&&j==tj){end=st;break}
+  for(let nd=0;nd<4;nd++){const ni=i+D[nd][0],nj=j+D[nd][1];if(ni<0||nj<0||ni>=GW||nj>=GH)continue;const nc=nj*GW+ni;
+   if(BL[nc]&&!inA(ni,nj)&&!inB(ni,nj))continue;
+   const cost=g[st]+1+(nd!=d?6:0)+(USED[nc]?4:0)+((inA(ni,nj)&&!inA(i,j))?50:0),ns=nc*4+nd;
+   if(cost<g[ns]){g[ns]=cost;from[ns]=st;push(cost+Math.abs(ti-ni)+Math.abs(tj-nj),ns)}}}
+ const pts=[];for(let st=end;st>=0;st=from[st]){const c=st>>2;pts.push([c%GW,(c/GW)|0])}
+ pts.reverse();return {pts,inA,inB};
+}
+function route(a,b){
+ const {pts,inA,inB}=astar(a,b);
+ let s0=0;while(s0<pts.length-1&&inA(...pts[s0+1]))s0++;
+ let e0=pts.length-1;while(e0>0&&inB(...pts[e0-1]))e0--;
+ let P=pts.slice(s0,e0+1).map(([i,j])=>[i*CS+5,j*CS+5]);
+ for(let k=s0;k<=e0;k++)USED[pts[k][1]*GW+pts[k][0]]=1;
+ if(P.length<2)P=[[a.x+a.w/2,a.y+a.h/2],[b.x+b.w/2,b.y+b.h/2]];
+ // snap ends onto box edges
+ const snap=(p,q,r)=>{const [x,y]=p;if(q[0]==x){return [x,q[1]>y?r.y+r.h:r.y].map((v,i)=>i?(q[1]>y?Math.min(v,q[1]):Math.max(v,q[1])):v)}return [q[0]>x?r.x+r.w:r.x,y]};
+ if(P.length>=2){P[0]=snap(P[0],P[1],a);const L=P.length-1;P[L]=snap(P[L],P[L-1],b)}
+ const Q=[P[0]];for(let k=1;k<P.length-1;k++){const p=Q[Q.length-1],c=P[k],n=P[k+1];if(!((p[0]==c[0]&&c[0]==n[0])||(p[1]==c[1]&&c[1]==n[1])))Q.push(c)}Q.push(P[P.length-1]);
+ return 'M'+Q.map(p=>p.join(' ')).join('L');
+}
+
+let cur='normal',step=-1,timer=null,allMode=false,edges=[];
+function buildEdges(){
+ gE.innerHTML='';gP.innerHTML='';gL.innerHTML='';edges=[];USED=new Uint8Array(GW*GH);
+ const sc=SC[cur];
+ sc.steps.forEach((st,i)=>st[1].forEach(([f,t,l])=>{
+  const e=mk('g',{class:'e'+(sc.a?' a':'')},gE),lg=mk('g',{class:'e'+(sc.a?' a':'')},gL);
+  const p=mk('path',{d:route(byId[f],byId[t]),'marker-end':'url(#ar)'},e);
+  const len=p.getTotalLength(),m=p.getPointAtLength(len/2);
+  const lab=`${sc.p}${i+1}`,tw=l.length*5.7+8;
+  mk('rect',{class:'bg',x:m.x-tw/2,y:m.y+7,width:tw,height:15,rx:3},lg);
+  const tx=mk('text',{class:'lb',x:m.x,y:m.y+18,'text-anchor':'middle'},lg);tx.textContent=l;
+  mk('circle',{class:'bd',cx:m.x,cy:m.y-4,r:11},lg);
+  const bn=mk('text',{class:'bn',x:m.x,y:m.y-0.5,'text-anchor':'middle'},lg);bn.textContent=lab;
+  edges.push({i,e,lg,p,f,t});
+ }));
+}
+function setStep(k){
+ const sc=SC[cur];step=Math.max(-1,Math.min(sc.steps.length-1,k));
+ document.querySelectorAll('.nd').forEach(n=>n.classList.remove('on'));
+ gP.innerHTML='';
+ edges.forEach(x=>{[x.e,x.lg].forEach(q=>{q.classList.toggle('on',x.i==step);q.classList.toggle('done',x.i<step)});x.p.setAttribute('marker-end',x.i==step?'url(#arh)':'url(#ar)');
+  if(x.i==step){document.getElementById('n_'+x.f).classList.add('on');document.getElementById('n_'+x.t).classList.add('on');launch(x.p)}});
+ const cap=document.getElementById('cap');
+ if(step<0)cap.innerHTML=`<b>${esc(sc.name)}</b> — ${sc.steps.length} steps. Press Play or Step ▶.`;
+ else cap.innerHTML=`<b>${esc(sc.p+(step+1))} / ${sc.p}${sc.steps.length}</b> — ${esc(sc.steps[step][0])}`;
+}
+let anims=[];
+function launch(path){
+ const c=mk('circle',{r:7,class:'pk'+(SC[cur].a?' a':'')},gP),len=path.getTotalLength(),t0=performance.now(),dur=900;
+ const f=now=>{if(!c.isConnected)return;const k=((now-t0)%dur)/dur,pt=path.getPointAtLength(len*k);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);requestAnimationFrame(f)};
+ const pt=path.getPointAtLength(0);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f);
+}
+function stop(){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶ Play'}
+function play(){
+ if(timer){stop();return}
+ const sc=SC[cur];if(step>=sc.steps.length-1)setStep(-1);
+ document.getElementById('play').textContent='❚❚ Pause';
+ setStep(step+1);
+ timer=setInterval(()=>{if(step>=SC[cur].steps.length-1){stop();return}setStep(step+1)},+document.getElementById('spd').value);
+}
+function setScene(id){stop();cur=id;buildEdges();setStep(-1);
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==id))}
+
+document.getElementById('tabs').innerHTML=Object.entries(SC).map(([k,v])=>`<button data-s="${k}" aria-pressed="false">${esc(v.name)}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>setScene(b.dataset.s)));
+document.getElementById('play').addEventListener('click',play);
+document.getElementById('next').addEventListener('click',()=>{stop();setStep(step+1)});
+document.getElementById('prev').addEventListener('click',()=>{stop();setStep(step-1)});
+document.getElementById('spd').addEventListener('change',()=>{if(timer){stop();play()}});
+document.getElementById('all').addEventListener('click',e=>{allMode=!allMode;document.getElementById('svg').classList.toggle('allv',allMode);e.target.textContent=allMode?'Hide inactive arrows':'Show all arrows'});
+let z=1;const svg=document.getElementById('svg');
+const zoom=d=>{z=Math.max(1,Math.min(3,z+d));svg.style.width=(z*100)+'%'};
+document.getElementById('zi').addEventListener('click',()=>zoom(.5));
+document.getElementById('zo').addEventListener('click',()=>zoom(-.5));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key=='ArrowRight'){stop();setStep(step+1)}if(e.key=='ArrowLeft'){stop();setStep(step-1)}});
+
+function showNode(n){
+ document.querySelectorAll('.nd').forEach(x=>x.classList.remove('sel'));document.getElementById('n_'+n.id).classList.add('sel');
+ const g=G.find(x=>x.id==n.g);
+ const io=[];Object.values(SC).forEach(sc=>sc.steps.forEach((s,i)=>s[1].forEach(([f,t,l])=>{if(f==n.id)io.push(`${sc.p}${i+1} → ${byId[t].t}: ${l}`);if(t==n.id)io.push(`${sc.p}${i+1} ← ${byId[f].t}: ${l}`)})));
+ document.getElementById('det').innerHTML=`<h2>${esc(n.t)}</h2><p><b>${esc(g?g.t:'Person / external')}</b> · ${esc(n.s)}</p>${n.d.map(x=>`<p>${esc(x)}</p>`).join('')}<p style="color:var(--mute);font-size:14px;margin-top:8px">Arrows: ${io.map(esc).join(' · ')||'none'}</p>`;
+}
+
+document.getElementById('leg').innerHTML=G.map(g=>`<span><i style="background:${g.c}"></i>${esc(g.t)}</span>`).join('')+`<span><i style="background:#3a1f45;border-radius:50%"></i>People / external</span>`;
+
+document.querySelector('#ctab tbody').innerHTML=N.map(n=>{const g=G.find(x=>x.id==n.g);return `<tr><td>${esc(g?g.t:'People')}</td><td>${esc(n.t)}</td><td>${esc(n.s)}</td><td>${esc(n.d[0])}</td></tr>`}).join('');
+document.querySelector('#stab tbody').innerHTML=Object.values(SC).map(sc=>sc.steps.map((s,i)=>s[1].map(([f,t,l])=>`<tr><td>${sc.p}${i+1}</td><td>${esc(byId[f].t)}</td><td>${esc(byId[t].t)}</td><td>${esc(l)}</td></tr>`).join('')).join('')).join('');
+
+// Eraser diagram-as-code
+const nm=n=>n.t.replace(/[\/&·]/g,' ').replace(/\s+/g,' ').trim();
+const col={field:'orange',edge:'green',ai:'brown',api:'teal',fe:'red',train:'yellow',data:'gray',xpl:'purple',mon:'pink'};
+let code='// SANJAYA - paste into Eraser > Diagram > Cloud architecture (diagram as code)\ndirection right\n\n';
+N.filter(n=>!n.g).forEach(n=>code+=`${nm(n)} [icon: ${n.ic}, color: purple, label: "${n.t}"]\n`);
+G.forEach(g=>{code+=`\n${g.t.replace(/[·&()]/g,' ').replace(/\s+/g,' ').trim()} [icon: ${g.ic}, color: ${col[g.id]}] {\n`;N.filter(n=>n.g==g.id).forEach(n=>code+=`  ${nm(n)} [icon: ${n.ic}, label: "${n.t}: ${n.s.replace(/"/g,'')}"]\n`);code+='}\n'});
+Object.values(SC).forEach(sc=>{code+=`\n// ${sc.name}\n`;sc.steps.forEach((s,i)=>s[1].forEach(([f,t,l])=>code+=`${nm(byId[f])} > ${nm(byId[t])}: ${sc.p}${i+1} ${l.replace(/[:"]/g,'')}\n`))});
+document.getElementById('code').textContent=code;
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Selected, press copy'}setTimeout(()=>e.target.textContent='Copy code',2000)});
+
+setScene('normal');
+if(innerWidth<700)zoom(1.5);
+}
+</script>
+</body>
+</html>
