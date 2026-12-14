@@ -1,3 +1,5 @@
+<img src="assets/brand/gandiv-logo.png" alt="Team GANDIV logo" width="120" align="right">
+
 # SANJAYA: divya-drishti for India's grid
 
 > An edge-AI watchman for power and water control networks. It watches the network **and** the physics, explains every alert in Hindi, Marathi or English, and drafts the CERT-In report. A human always decides.
